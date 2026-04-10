@@ -1,0 +1,315 @@
+/* ================= GLOBAL ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+margin:0;
+color:white;
+}
+
+/* NAVBAR COMMON */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#7fbf2f;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+}
+
+.nav-links a:hover{
+color:#ffd700;
+}
+
+/* ================= HOME ================= */
+
+.home-page{
+background:url("../images/banner.png") center/cover no-repeat;
+height:100vh;
+display:flex;
+align-items:center;
+padding-left:80px;
+}
+
+.home-page::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.4);
+top:0;
+left:0;
+z-index:0;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+max-width:600px;
+}
+
+.hero-content h1{
+font-size:70px;
+text-shadow:0px 5px 20px rgba(0,0,0,0.7);
+}
+
+.hero-content p{
+font-size:26px;
+margin-top:10px;
+}
+
+/* ================= LOGIN ================= */
+
+.login-page{
+background:url("../images/banner2.jpeg") center/cover no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.login-container{
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:15px;
+width:350px;
+text-align:center;
+}
+
+.login-container input{
+padding:10px;
+margin:10px;
+width:85%;
+border:none;
+border-radius:5px;
+}
+
+.login-container button{
+padding:10px;
+width:90%;
+border:none;
+border-radius:5px;
+background:#c9a227;
+color:white;
+cursor:pointer;
+}
+
+.login-container button:hover{
+background:#a8841d;
+}
+
+/* ================= SIGNUP ================= */
+
+.signup-page{
+background:url("../images/banner.png") center/cover no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.signup-container{
+background:white;
+color:black;
+padding:35px;
+border-radius:10px;
+width:380px;
+text-align:center;
+}
+
+.signup-container input{
+padding:12px;
+margin:10px;
+width:90%;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.signup-container button{
+padding:12px;
+width:95%;
+background:#c9a227;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+.signup-container button:hover{
+background:#a8841d;
+}
+
+/* ================= UPLOAD ================= */
+
+.upload-page{
+background:url("../images/banner3.jpeg") center/cover no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.upload-container{
+background:rgba(0,0,0,0.5);
+padding:35px;
+border-radius:15px;
+width:380px;
+text-align:center;
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+
+.upload-container button{
+padding:10px;
+width:90%;
+border-radius:6px;
+background:linear-gradient(45deg,#c9a227,#ffd700);
+color:black;
+border:none;
+cursor:pointer;
+}
+
+.upload-container button:hover{
+transform:scale(1.05);
+}
+
+/* ================= PREVIEW ================= */
+
+.preview-page{
+background:url("../images/all.jpeg") center/cover no-repeat;
+min-height:100vh;
+}
+
+.main-box{
+margin:120px auto;
+width:95%;
+padding:30px;
+background:rgba(0,0,0,0.5);
+border-radius:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+/* ================= HALLS ================= */
+
+.halls-page{
+background:url("../images/hall1.png") center/cover no-repeat;
+min-height:100vh;
+}
+
+.hall-container{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+justify-content:center;
+padding:100px 30px;
+}
+
+.hall-card{
+background:white;
+color:black;
+padding:20px;
+border-radius:12px;
+width:280px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hall-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.rating{
+color:gold;
+}
+
+/* ================= RECOMMEND ================= */
+
+.recommend-page{
+background:url("../images/hall1.jpg") center/cover no-repeat;
+min-height:100vh;
+}
+
+.form-container{
+width:500px;
+margin:120px auto;
+padding:30px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border-radius:12px;
+}
+
+/* ================= CHARTS ================= */
+
+.charts-page{
+background:url("../images/all.jpeg") center/cover no-repeat;
+min-height:100vh;
+}
+
+.chart-container{
+width:90%;
+margin:100px auto;
+background:rgba(0,0,0,0.6);
+padding:30px;
+border-radius:15px;
+}
+
+.row{
+display:flex;
+justify-content:center;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:12px;
+width:400px;
+}
+
+canvas{
+width:100% !important;
+height:300px !important;
+}

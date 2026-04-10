@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Favorites - CelebrioSphere</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: url("{{ url_for('static', filename='images/hall1.png') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* DARK OVERLAY */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 100%);
+            z-index: 0;
+        }
+
+        body * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1001;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7fbf2f;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00c6ff;
+            text-shadow: 0 0 10px rgba(0,198,255,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin: 40px 0;
+            color: white;
+            font-size: 38px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            letter-spacing: 1px;
+        }
+
+        /* CONTAINER */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            flex: 0 0 calc(33.33% - 20px);
+            max-width: calc(33.33% - 20px);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .rating {
+            color: gold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .call { background: #28a745; }
+        .map { background: #007bff; }
+
+        .no-data {
+            text-align: center;
+            font-size: 20px;
+            color: #eee;
+            margin-top: 50px;
+            width: 100%;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">CelebrioSphere</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home_page') }}">Home</a>
+            <a href="{{ url_for('upload') }}">Upload</a>
+            <a href="{{ url_for('recommendation') }}">Recommendation</a>
+            <a href="{{ url_for('chart') }}">Analytics</a>
+            <a href="{{ url_for('halls_page') }}">Halls</a>
+            <a href="{{ url_for('favorites') }}" style="color:#00c6ff; text-shadow: 0 0 10px rgba(0,198,255,0.5);">Favorites</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <h2 id="title">❤️ Your Liked Halls</h2>
+
+    <div class="container" id="hallContainer">
+        {% if halls|length > 0 %}
+            {% for hall in halls %}
+            <div class="card" id="card-{{ loop.index }}">
+                <div class="fav-icon" onclick="toggleFavorite('{{ hall.hall_name|escape }}', this)" 
+                     style="position: absolute; top: 15px; right: 15px; font-size: 30px; color: red; cursor: pointer; text-shadow: 0 2px 10px rgba(0,0,0,0.8); z-index: 10; transition: transform 0.2s;" 
+                     onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+                    ❤
+                </div>
+                <img src="{{ url_for('static', filename='images/' + hall.photo|string) }}" onerror="this.src='/static/images/hall1.png'">
+                <h3>{{ hall.hall_name }}</h3>
+                <div class="rating">
+                    {% for i in range(1, 6) %}
+                        {% if i <= hall.rating %}⭐{% else %}☆{% endif %}
+                    {% endfor %}
+                </div>
+                <p>📍 {{ hall.city|title }}</p>
+                <div style="background: rgba(0,0,0,0.05); padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center; font-size: 14px; border: 1px solid rgba(0,0,0,0.1);">
+                    <strong style="display:block; margin-bottom:8px; color: #333;">💰 Event Budgets:</strong>
+                    <div style="display:flex; justify-content: center;">
+                        <div style="display:flex; flex-direction:column; gap:6px; text-align: left;">
+                            <span>🎂 Birthday: ₹{{ hall.budgets.get('Birthday', 'N/A') }}</span>
+                            <span>💍 Engagement: ₹{{ hall.budgets.get('Engagement', 'N/A') }}</span>
+                            <span>💒 Wedding: ₹{{ hall.budgets.get('Wedding', 'N/A') }}</span>
+                            <span>🎉 Reception: ₹{{ hall.budgets.get('Reception', 'N/A') }}</span>
+                        </div>
+                    </div>
+                </div>
+                <p>👥 Capacity: {{ hall.capacity }}</p>
+                
+
+                <a href="tel:{{ hall.contact }}" class="btn call">📞 Call</a>
+                <a href="{{ hall.map_link }}" target="_blank" class="btn map">📍 Map</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data">
+                You haven't liked any halls yet. Go to the Halls page to find your favorites!
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- JS -->
+    <script>
+        function toggleFavorite(hall_name, element) {
+            fetch('/toggle_favorite', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ hall_name: hall_name })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'added') {
+                    element.innerHTML = '❤';
+                    element.style.color = 'red';
+                } else if (data.status === 'removed') {
+                    element.innerHTML = '♡';
+                    element.style.color = 'white';
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => console.log('Error:', error));
+        }
+    </script>
+</body>
+</html>

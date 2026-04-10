@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dataset Preview</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+text-align:center;
+
+/* BACKGROUND */
+background-image:url("{{ url_for('static', filename='images/all.jpeg') }}");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+min-height:100vh;
+}
+
+/* Navbar */
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(0,0,0,0.85);
+color:white;
+}
+
+.logo{
+font-size:26px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+margin-left:auto;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+font-size:18px;
+}
+
+.nav-links a:hover{
+color:#ffd700;
+}
+
+/* MAIN BOX */
+.main-box{
+margin:120px auto;
+width:95%;
+max-width:1400px;
+padding:30px;
+
+background:rgba(0,0,0,0.5);
+backdrop-filter:blur(12px);
+border-radius:15px;
+box-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* TABLE WRAPPER */
+.table-wrapper{
+overflow-x:auto;
+}
+
+/* Table */
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:8px;
+overflow:hidden;
+}
+
+table,th,td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+th{
+background:#f2f2f2;
+}
+
+/* Button */
+button{
+padding:12px 24px;
+margin-top:25px;
+background:#4CAF50;
+color:white;
+border:none;
+cursor:pointer;
+font-size:16px;
+border-radius:6px;
+}
+
+button:hover{
+background:#43a047;
+}
+
+/* LOADING */
+.loading-box{
+display:none;
+margin-top:30px;
+}
+
+.progress{
+width:400px;
+height:25px;
+background:#ddd;
+border-radius:20px;
+margin:20px auto;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:#7fbf2f;
+}
+
+h1{ color:white; }
+p{ color:white; font-weight:bold; }
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+<div class="logo">CelebrioSphere</div>
+
+<div class="nav-links">
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('login') }}">Login</a>
+<a href="{{ url_for('upload') }}">Upload</a>
+</div>
+</div>
+
+<!-- MAIN BOX -->
+<div class="main-box">
+
+<h1>Dataset Preview</h1>
+<p>CelebrioSphere - Function Hall Recommendation System</p>
+
+<div class="table-wrapper">
+{{ table|safe }}
+</div>
+
+<br>
+
+<button onclick="trainModel()">Train Model</button>
+
+<!-- LOADING -->
+<div class="loading-box" id="loadingBox">
+
+<h3 style="color:white;">Training Model...</h3>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<p id="countText"></p>
+
+</div>
+
+</div>
+<script>
+function trainModel(){
+
+document.getElementById("loadingBox").style.display = "block";
+
+/* ✅ DIRECT FIX */
+let total = Number("{{ total }}");  // force number conversion
+let current = 0;
+
+let bar = document.getElementById("progressBar");
+let text = document.getElementById("countText");
+
+if(!total || total <= 0){
+    total = 100; // fallback (just in case)
+}
+
+let interval = setInterval(() => {
+
+    current++;
+
+    let percent = Math.floor((current / total) * 100);
+
+    bar.style.width = percent + "%";
+    text.innerText = current + " / " + total + " records processing...";
+
+    if(current >= total){
+        clearInterval(interval);
+
+        setTimeout(() => {
+            text.innerText = total + " / " + total + " Training Completed Successfully ✅";
+            alert(total + " / " + total + " Training Completed Successfully ✅");
+
+            window.location.href = "{{ url_for('recommendation') }}";
+        }, 500);
+    }
+
+}, 2); // faster smooth
+}
+</script>
+
+
+
+
+</body>
+</html>

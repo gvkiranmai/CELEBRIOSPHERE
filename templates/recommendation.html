@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hall Recommendation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* BODY BACKGROUND */
+        body {
+            font-family: Arial;
+            margin: 0;
+            background-image:url("{{ url_for('static', filename='images/hall1.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            animation: bgSlider 15s infinite ease-in-out;
+        }
+
+        @keyframes bgSlider {
+            0% {
+                background-image:url("{{ url_for('static', filename='images/hall1.png') }}");
+            }
+
+            50% {
+                background-image:url("{{ url_for('static', filename='images/hall2.jpg') }}");
+            }
+
+            100% {
+                background-image:url("{{ url_for('static', filename='images/hall1.png') }}");
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: black;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7fbf2f;
+        }
+
+        .nav-links a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        .nav-links a:hover {
+            color: #f41c08;
+            border-bottom: 2px solid #7fbf2f;
+        }
+
+        /* Glass Form */
+        .form-container {
+            width: 500px;
+            margin: 120px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        label {
+            font-size: 18px;
+            font-weight: bold;
+            color: black;
+        }
+
+        input,
+        select {
+            width: 220px;
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        /* Button */
+        .predict-btn {
+            display: block;
+            margin: 40px auto;
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #7fbf2f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .predict-btn:hover {
+            background: #6ba72a;
+            transform: scale(1.05);
+        }
+
+        /* Message Box */
+        .message-box {
+            text-align: center;
+            margin: 20px auto;
+            font-weight: bold;
+            color: red;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 12px;
+            border-radius: 10px;
+            width: 60%;
+        }
+
+        /* Results */
+        .results {
+            width: 90%;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        .results h2 {
+            text-align: center;
+            color: white;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        /* Hall Cards */
+        .hall-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hall-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: 0.2s;
+        }
+
+        .hall-card:hover {
+            transform: scale(1.05);
+        }
+
+        .hall-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .hall-card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Pagination Buttons */
+        .page-btn {
+            margin: 10px;
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #f41c08;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .page-btn:hover {
+            background: #c51505;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">CelebrioSphere</div>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('upload') }}">Upload</a>
+            <a href="{{ url_for('recommendation') }}">Recommendation</a>
+            <a href="{{ url_for('chart') }}">Analytics</a>
+            <a href="{{ url_for('halls_page') }}">Halls</a>
+            <a href="{{ url_for('favorites') }}">Favorites</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-container">
+        <form method="POST" action="{{ url_for('recommendation') }}">
+
+            <div class="form-group">
+                <label>Select City:</label>
+                <select name="city">
+                    <option value="Rajahmundry">Rajahmundry</option>
+                    <option value="Vijayawada">Vijayawada</option>
+                    <option value="Kakinada">Kakinada</option>
+                    <option value="Visakhapatnam">Visakhapatnam</option>
+                    <option value="Guntur">Guntur</option>
+                    <option value="Tirupati">Tirupati</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Event Type:</label>
+                <select name="event">
+                    <option value="Wedding">Wedding</option>
+                    <option value="Reception">Reception</option>
+                    <option value="Engagement">Engagement</option>
+                    <option value="Birthday">Birthday</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Enter Budget:</label>
+                <input type="number" name="budget" placeholder="Enter your budget" required>
+            </div>
+
+            <div class="form-group">
+                <label>Model:</label>
+                <select name="model">
+                    <option value="RandomForest">Random Forest</option>
+                    <option value="LogisticRegression">Logistic Regression</option>
+                </select>
+            </div>
+
+            <button type="submit" class="predict-btn">Get Recommended</button>
+        </form>
+    </div>
+
+    <!-- MESSAGE -->
+    {% if message %}
+    <div class="message-box">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <!-- RESULTS -->
+    {% if halls %}
+    <div class="results">
+        <h2>Recommended Halls</h2>
+
+        <div class="hall-container">
+
+            {% for hall in halls %}
+            <div class="hall-card">
+
+                <img src="{{ url_for('static', filename='images/' + hall.photo) }}">
+
+                <h3>{{ hall.hall_name }}</h3>
+
+                <p>City : {{ hall.city }}</p>
+
+
+                <!-- LOGISTIC REGRESSION -->
+                {% if model == 'logisticregression' %}
+                <p>📦 Capacity : {{ hall.capacity }}</p>
+                <p>💰 Budget : ₹{{ hall.budget }}</p>
+                {% endif %}
+
+                <!-- RANDOM FOREST -->
+                {% if model == 'randomforest' %}
+                <p>📦 Capacity : {{ hall.capacity }}</p>
+                <p>💰 Budget : ₹{{ hall.budget }}</p>
+                <p>⭐ Rating : {{ hall.rating }}</p>
+                <p>AC : {{ 'Yes' if hall.ac==1 else 'No' }}</p>
+                <p>Parking : {{ 'Yes' if hall.parking==1 else 'No' }}</p>
+
+                <p>📞 Contact :
+                    <a href="tel:{{ hall.contact }}" style="color:green; font-weight:bold;">
+                        {{ hall.contact }}
+                    </a>
+                </p>
+
+                <p>🌍 Map :
+                    <a href="{{ hall.map_link }}" target="_blank" style="color:blue; text-decoration:underline;">
+                        Open Location
+                    </a>
+                </p>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div style="text-align:center; margin-top:30px;">
+
+            {% if page > 1 %}
+            <form method="get" action="{{ url_for('recommendation') }}" style="display:inline;">
+                <input type="hidden" name="page" value="{{ page - 1 }}">
+                <button class="page-btn">Previous</button>
+            </form>
+            {% endif %}
+
+            {% if has_next %}
+            <form method="get" action="{{ url_for('recommendation') }}" style="display:inline;">
+                <input type="hidden" name="page" value="{{ page + 1 }}">
+                <button class="page-btn">Next</button>
+            </form>
+            {% endif %}
+
+        </div>
+
+    </div>
+    {% endif %}
+
+</body>
+
+</html>

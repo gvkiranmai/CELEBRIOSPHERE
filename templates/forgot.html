@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forgot Password - CelebrioSphere</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body{
+font-family:Arial;
+background:url("{{ url_for('static', filename='images/banner2.jpeg') }}") center/cover no-repeat;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.container{
+background:rgba(0,0,0,0.75);
+padding:40px 30px;
+border-radius:15px;
+width:400px;
+text-align:center;
+color:white;
+box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2{
+margin-top: 0;
+margin-bottom: 15px;
+}
+
+p{
+color:#ddd;
+margin-bottom:20px;
+font-size:14px;
+}
+
+input{
+padding:12px;
+margin:10px 0;
+width:100%;
+border:none;
+border-radius:5px;
+color:#333;
+}
+
+button{
+padding:12px;
+margin-top:15px;
+width:100%;
+border:none;
+border-radius:5px;
+background:#c9a227;
+color:white;
+font-weight:bold;
+font-size: 16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#a8841d;
+}
+
+.error{
+color:#ff4d4d;
+margin-top:15px;
+}
+.success{
+font-size: 16px;
+color:#7fbf2f;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">CelebrioSphere</div>
+<div class="nav-links">
+<a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('login') }}">Login</a>
+</div>
+</div>
+
+<div class="container">
+
+<h2>Forgot Password</h2>
+
+<p>Enter your email to recover your password</p>
+
+<form action="/forgot" method="post">
+<input type="email" name="email" placeholder="Email Address" required>
+<button type="submit">Recover Password</button>
+</form>
+
+{% if password %}
+<p class="success">Your password is: <br><strong style="font-size:20px; color:white;">{{ password }}</strong></p>
+{% elif error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<div style="margin-top: 25px; text-align: center;">
+<a href="{{ url_for('login') }}" style="color:#c9a227; text-decoration:none; font-weight:bold; font-size:14px;">← Back to Login</a>
+</div>
+
+</div>
+
+</body>
+</html>
