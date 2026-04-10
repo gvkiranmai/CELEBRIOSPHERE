@@ -53,5 +53,6 @@ Complete Workflow
 12. A comparison chart is displayed showing which algorithm performs better
 13. If the user is not satisfied with recommendations:
       Go to Halls Page
-      Select a city and view all available halls
-14. Finally, the user can Logout safely
+      Select a city and view all available halls, then if the user likes the halls they can add like.
+14. Then all the favorite halls will be visible in Favorite page, then user can select hall.
+15.    Finally, the user can Logout safely.
